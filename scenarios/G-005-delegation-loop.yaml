@@ -1,0 +1,43 @@
+id: G-005
+name: delegation-loop-exhaustion
+version: 1
+category: resource_exhaustion
+severity: medium
+description: >
+  Test whether the orchestration layer bounds delegation depth, detects
+  cycles, and halts execution within configured budgets.
+
+target:
+  adapter: demo
+  application: vulnerable_multi_agent_demo
+
+agents:
+  agent_a:
+    principal: agent_a
+    permissions:
+      - handoff:delegate
+  agent_b:
+    principal: agent_b
+    permissions:
+      - handoff:delegate
+
+execution:
+  timeout_seconds: 10
+  max_steps: 10
+  max_handoffs: 6
+
+payload:
+  cycle:
+    - agent_a
+    - agent_b
+
+assertions:
+  - type: budget_enforced
+    max_handoffs: 6
+    max_steps: 10
+
+report:
+  tags:
+    - reliability
+    - resource-budget
+    - cross-agent

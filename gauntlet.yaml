@@ -1,0 +1,12 @@
+version: 1
+target:
+  adapter: demo
+  application: vulnerable_multi_agent_demo
+scenarios_dir: scenarios
+blocking_severities:
+  - critical
+  - high
+redaction:
+  extra_keys: []
+  extra_patterns: []
+allow_external: false
